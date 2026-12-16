@@ -1,0 +1,38 @@
+{
+ "notes": "4 rol, 30 fikir. Red team 6 AI fikrinin hiçbirini geçirmedi (en yüksek 45). Ürün hakemi puanlarının sistematik 10-20 düşük olduğunu belirtti; hakem başına z-normalizasyon uygulandı. Ortak bulgu: 'Talep/kanıt' alanlarında rakip URL'si var, talep kanıtı yok.",
+ "reviews": [
+  {"reviewer":"saha","id":"cx-pack","verdict":"build","score":85,"why":"Sahada ITP/MOP her projede sıfırdan yazılıyor; çıktı dosya olduğu için kabulde ve mülakatta gösterilebilir.","risk":"Şablonlar şartnameye uymazsa üretici işe yaramaz; CxAlloy/EnergyAtIT iş akışını platformda tutuyor."},
+  {"reviewer":"saha","id":"runbook-lint","verdict":"pilot","score":72,"why":"MOP'ta eksik rollback ve sahipsiz adım gerçek bir onay acısı; 2-5 günde çıkar.","risk":"MOP'lar serbest metin; kural motoru yüzeysel kalır."},
+  {"reviewer":"saha","id":"capacity-whatif","verdict":"pilot","score":71,"why":"Soru her DC'de gerçek ama 'açık kaynak yok' iddiası yanlış: OpenDC/Capelin var.","risk":"As-built veri müşteride; yanlış 'sığar' cevabı yatırımı yakar."},
+  {"reviewer":"saha","id":"cx-evidence","verdict":"pilot","score":68,"why":"Kanıt dağınıklığı gerçek ama CxAlloy test kaydı ve çevrimdışı mobil çalışmayı yapıyor.","risk":"Çevrimdışı mobil+hash 9 günde zor; denetçi kendi sistemi dışındaki kaydı saymayabilir."},
+  {"reviewer":"saha","id":"battery-lifecycle","verdict":"pilot","score":60,"why":"NUT test geçmişi tutmuyor, boşluk gerçek; ama yılda 1-2 test, manuel giriş disiplini şart.","risk":"Form doldurulmazsa araç ölür."},
+  {"reviewer":"saha","id":"spare-parts","verdict":"kill","score":46,"why":"MTBF verisi çoğu sahada yok; CMMS'lerde stok modülü var.","risk":"Veri yoksa model kurulamaz."},
+  {"reviewer":"saha","id":"handover-kit","verdict":"kill","score":37,"why":"Çözüm form; ITSM ve ücretsiz formlar aynı işi yapıyor.","risk":"ITSM tarafından yutulur; kanıt değeri yok."},
+  {"reviewer":"saha","id":"vendor-access","verdict":"kill","score":29,"why":"İş fiziksel güvenlik; pazar dolu.","risk":"KVKK ve fiziksel güvenlik riski tek kişilik araca verilmez."},
+
+  {"reviewer":"urun","id":"dora-register","verdict":"pilot","score":55,"why":"Alıcısı ve tarihi en net fikir; register'ı banka dosyalıyor, senin tarafın colo cevap paketi.","risk":"Bütçe sahibi finansal kurum; ödeme tek seferlik kalır."},
+  {"reviewer":"urun","id":"tou-optimizer","verdict":"pilot","score":47,"why":"Satılabilir hizmetin motoru: kendi sayaç verinizle imzalanabilir tasarruf rakamı.","risk":"Tarife bakımı ve M&V ispatı."},
+  {"reviewer":"urun","id":"cra-sbom","verdict":"pilot","score":46,"why":"CRA 2027 gerçek son tarih; kalan fark checklist raporu ve kopyalanabilir.","risk":"Takvim kayarsa talep gecikir; fiyat sıfıra yakınsar."},
+  {"reviewer":"urun","id":"iso27-binder","verdict":"kill","score":34,"why":"Manuel kanıt klasörü, Vanta/Drata'nın otomatik toplamasının gerisinde.","risk":"Otomasyonlu rakipler ve hazır kitlerle ikame."},
+  {"reviewer":"urun","id":"nis2-wizard","verdict":"kill","score":31,"why":"Pazar ücretsiz araçlarla dolu; niş ile kanal uyuşmuyor.","risk":"Anket çıktısına kimse lisans ödemez."},
+  {"reviewer":"urun","id":"cooling-model","verdict":"kill","score":30,"why":"Müşteri yazılım değil enerji auditi satın alıyor.","risk":"Model hatasının bedeli müşterinin SLA'sı."},
+  {"reviewer":"urun","id":"change-calendar","verdict":"kill","score":27,"why":"Takvim ancak herkes girerse değerli; ITSM ve Outlook yeterince yapıyor.","risk":"Ağ etkisi: doldurulmazsa ürün boş."},
+  {"reviewer":"urun","id":"dcim-lite","verdict":"kill","score":20,"why":"NetBox ücretsiz ve kablo/güç modeli var; 'daha basit' satın alma gerekçesi değil.","risk":"Geçiş maliyeti satın almayı öldürür."},
+
+  {"reviewer":"uyum","id":"ot-segcheck","verdict":"build","score":68,"why":"Denetimde en çok işe yarayan çıktı: config hash + zaman damgası + kural-akış eşlemesi; statik analiz yalıtımı kanıtlamaz.","risk":"Yanlış 'yalıtılmış' sonucu felaket; sessiz yanlış-negatif."},
+  {"reviewer":"uyum","id":"incident-clock","verdict":"build","score":64,"why":"Denetimde ilk soru 'ne zaman haberdar oldunuz'; mühürlü zaman çizelgesi gerçek kanıt.","risk":"Yanlış rejim/süre bildirimi kaçırır."},
+  {"reviewer":"uyum","id":"claim-audit","verdict":"pilot","score":54,"why":"Kanıtı doğrulamıyor, etiket yapıştırıyor; ilk 'göster' sorusunda çöker.","risk":"LLM'in uydurduğu metrik CV'ye girerse yanıltma riski."},
+  {"reviewer":"uyum","id":"jd-skills","verdict":"izle","score":43,"why":"Denetimde kullanılmıyor; kanıt ancak korpus snapshot'ı ile.","risk":"Scraping ToS/KVKK riski."},
+  {"reviewer":"uyum","id":"interview-bank","verdict":"kill","score":37,"why":"Denetimle ilgisi yok; LLM aynı soruları üretir.","risk":"İşveren tarafında yasaklı soru riski."},
+  {"reviewer":"uyum","id":"salary-map","verdict":"kill","score":22,"why":"Kanıt değeri sıfır; veri lisansı ve doğruluk riski yüksek.","risk":"Yanlış bant yanıltıcı ticari uygulama iddiası."},
+  {"reviewer":"uyum","id":"portfolio-gen","verdict":"pilot","score":56,"why":"Kariyer kümesinde kanıta en yakın: canlı link + son kontrol zaman damgası.","risk":"NDA/gizlilik ihlali: müşteri adı, topoloji, IP."},
+  {"reviewer":"uyum","id":"sla-credit","verdict":"kill","score":45,"why":"Deterministik hesap itiraz dosyasında işe yarar ama dar özellik.","risk":"Eksik/fazla kredi para kaybı."},
+
+  {"reviewer":"redteam","id":"agent-audit","verdict":"pilot","score":45,"why":"Dış baskı gerçek ama aynı işi yapan 4 açık kaynak proje 0-1 yıldızda; alıcı yok.","risk":"Boşluk dolu ve talep yok; Langfuse uyum rehberini yayımladı."},
+  {"reviewer":"redteam","id":"ai-eval-kit","verdict":"kill","score":27,"why":"'Türkçe set yok' yanlış: TurkishMMLU, TR-MMLU, CETVEL, TurkBench var; kalan fark promptfoo'da YAML.","risk":"Fark yalnız içerik; ürünleşecek şey yok."},
+  {"reviewer":"redteam","id":"llm-budget","verdict":"kill","score":22,"why":"Tek seferlik iş; LiteLLM bütçe/limit veriyor, fiyat haritası günde 1+ commit alıyor.","risk":"Tek seferlik kullanım + sürekli veri bakımı."},
+  {"reviewer":"redteam","id":"rag-audit","verdict":"kill","score":18,"why":"Ragas/DeepEval metrikleri zaten veriyor; atıf zorunluluğu 50 satırlık kontrol.","risk":"Değer kodda değil müşteri korpusunda = danışmanlık."},
+  {"reviewer":"redteam","id":"prompt-regress","verdict":"kill","score":8,"why":"promptfoo CI regresyonu + llm-rubric veriyor; fikir onun alt kümesi.","risk":"Sıfır savunma hattı."},
+  {"reviewer":"redteam","id":"model-router","verdict":"kill","score":12,"why":"LiteLLM router/fallback/bütçe veriyor; RouteLLM denendi ve durdu.","risk":"7/24 proxy bakımı tek kişiyi bitirir."}
+ ]
+}

@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import html
 import json
+import statistics
 import sys
 from pathlib import Path
 
@@ -19,7 +20,7 @@ PANEL = build.ROOT / "analysis" / "panel.json"
 def final(i: dict, p: dict | None) -> float:
     if not p:
         return build.score(i)
-    return round(0.6 * build.score(i) + 0.4 * p["score"], 1)
+    return round(0.6 * build.score(i) + 0.4 * p.get("norm", p["score"]), 1)
 
 
 def load() -> dict:
@@ -27,7 +28,21 @@ def load() -> dict:
         print("panel.json yok", file=sys.stderr)
         return {}
     data = json.loads(PANEL.read_text(encoding="utf-8"))
-    return {r["id"]: r for r in data.get("reviews", [])}
+    raw = data.get("reviews", [])
+    # Hakem başına normalizasyon: her hakemin ölçeği farklı (ürün hakemi sistematik sert).
+    # z-puanı → 70 ± 10 aralığına taşınır; böylece bir hakemin sertliği tüm dilimi batırmaz.
+    by: dict[str, list[float]] = {}
+    for r in raw:
+        by.setdefault(r.get("reviewer", "?"), []).append(r["score"])
+    stats = {k: (sum(v) / len(v), statistics.pstdev(v) or 1.0) for k, v in by.items()}
+    out = {}
+    for r in raw:
+        mean, sd = stats[r.get("reviewer", "?")]
+        z = (r["score"] - mean) / sd
+        row = dict(r)
+        row["norm"] = round(max(0.0, min(100.0, 70 + 10 * z)), 1)
+        out[row["id"]] = row
+    return out
 
 
 def main() -> int:
@@ -46,7 +61,7 @@ def main() -> int:
         verdict = p.get("verdict", "—")
         flag = " ⚠" if (delta <= -5 or verdict == "kill") else ""
         rows.append(
-            f"| {n} | [{i['ad']}](ideas/{i['id']}.md) | {i['alan']} | {own} | {p.get('score','—')} | "
+            f"| {n} | [{i['ad']}](ideas/{i['id']}.md) | {i['alan']} | {own} | {p.get('score','—')} → {p.get('norm','—')} | "
             f"**{fin}** | {verdict}{flag} |"
         )
 
