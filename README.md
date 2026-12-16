@@ -56,6 +56,34 @@ Puanlama: talep %30 · farklılaşma %25 · düşük efor %15 · kişisel uyum %
 - **Kabul kanıt sicili (foto/imza/ölçüm)** (77.0) — Varlık yönetimi var; 'test kanıtı' zinciri (kim, ne zaman, hangi ölçüm) yok.
 - **Kapasite what-if simülatörü** (77.0) — Ticari araçlarda var; açık kaynak ve hızlı senaryo yok.
 
+## Kurulum
+
+```bash
+git clone https://github.com/huseyin-karaoglu/idea-atlas.git
+cd idea-atlas
+python3 build.py                 # ideas.json → fikir sayfaları + index
+python3 -m http.server 8088      # http://127.0.0.1:8088/
+```
+
+Bağımlılık yok; Python 3.10+ yeter.
+
+## Testler
+
+```bash
+python3 -m unittest discover -s tests -t . -v   # 5 test
+```
+
+## Sınırlar
+
+- Puanlar öznel ağırlıklarla üretilir; pazar doğrulaması değildir.
+- Rakip listesi 2026-12 itibarıyladır; link yoksa “doğrulanmadı” olarak kalır.
+- Efor tahminleri tek kişilik MVP için kabataslaktır, taahhüt değildir.
+
+## Lisans
+
+MIT — bkz. [LICENSE](LICENSE).
+Yazan: **Hüseyin Karaoğlu** — Kritik Altyapı ve Veri Merkezi Yöneticisi · 20+ yıl BT altyapı; 2018'den beri test ve devreye alma.
+
 ## Not
 
 Bu bir niyet listesi değil, eleme dosyası. "Ele" kararı da bir sonuçtur: aynı işi yapan güçlü araç varsa
