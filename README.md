@@ -3,7 +3,7 @@
 Her fikir ayrı bir dosyada: problem, kullanıcı, **mevcut çözümler (linkli)**, boşluk, MVP, talep kanıtı ve risk.
 Puanlama: talep %30 · farklılaşma %25 · düşük efor %15 · kişisel uyum %20 · kanıt gücü %10.
 
-**Site:** https://husseyinkaraoglu-alt.github.io/idea-atlas/ · **Tartışma:** [analysis/tartisma.md](analysis/tartisma.md)
+**Site:** https://huseyin-karaoglu.github.io/idea-atlas/ · **Tartışma:** [analysis/tartisma.md](analysis/tartisma.md)
 
 ## Sıralama
 

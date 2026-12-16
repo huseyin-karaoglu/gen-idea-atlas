@@ -571,7 +571,7 @@
    "bosluk": "Sayaç mini-lab'da var; bildirim metni + kanıt paketi ürün değil.",
    "mvp": "Olay kaydı + sayaç + şablon + dışa aktarım",
    "kanit": [
-    "https://husseyinkaraoglu-alt.github.io/mini-lab/"
+    "https://huseyin-karaoglu.github.io/mini-lab/"
    ],
    "efor": 4,
    "skor": {
@@ -710,7 +710,7 @@
    "bosluk": "Site kurulur; 'iddia+kanıt+canlı link' şablonu ve otomatik doğrulama yok.",
    "mvp": "JSON→site + link sağlık kontrolü + kanıt sayacı",
    "kanit": [
-    "https://husseyinkaraoglu-alt.github.io/mini-lab/"
+    "https://huseyin-karaoglu.github.io/mini-lab/"
    ],
    "efor": 5,
    "skor": {
@@ -839,7 +839,7 @@
    "bosluk": "Basit, denetlenebilir hesap ve rapor yok.",
    "mvp": "Duruş kaydı + kademe + rapor",
    "kanit": [
-    "https://husseyinkaraoglu-alt.github.io/mini-lab/"
+    "https://huseyin-karaoglu.github.io/mini-lab/"
    ],
    "efor": 3,
    "skor": {

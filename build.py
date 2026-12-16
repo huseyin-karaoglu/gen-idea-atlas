@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 IDEAS = ROOT / "ideas.json"
-SITE = ROOT / "site"
+SITE = ROOT / "docs"
 WEIGHTS = {"talep": 0.30, "fark": 0.25, "efor": 0.15, "uyum": 0.20, "kanit": 0.10}
 MIN_IDEAS = 30
 REQ = ("id", "ad", "alan", "problem", "kullanici", "mevcut", "bosluk", "mvp", "kanit", "efor", "skor", "risk")
@@ -179,7 +179,7 @@ def build() -> int:
 Her fikir ayrı bir dosyada: problem, kullanıcı, **mevcut çözümler (linkli)**, boşluk, MVP, talep kanıtı ve risk.
 Puanlama: talep %30 · farklılaşma %25 · düşük efor %15 · kişisel uyum %20 · kanıt gücü %10.
 
-**Site:** https://husseyinkaraoglu-alt.github.io/idea-atlas/ · **Tartışma:** [analysis/tartisma.md](analysis/tartisma.md)
+**Site:** https://huseyin-karaoglu.github.io/idea-atlas/ · **Tartışma:** [analysis/tartisma.md](analysis/tartisma.md)
 
 ## Sıralama
 

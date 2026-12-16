@@ -18,7 +18,7 @@ Sayaç mini-lab'da var; bildirim metni + kanıt paketi ürün değil.
 Olay kaydı + sayaç + şablon + dışa aktarım
 
 ## Talep / kanıt
-- https://husseyinkaraoglu-alt.github.io/mini-lab/
+- https://huseyin-karaoglu.github.io/mini-lab/
 
 ## Risk
 Küçük özellik; tek başına ürün olmayabilir.

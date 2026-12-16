@@ -18,7 +18,7 @@ Basit, denetlenebilir hesap ve rapor yok.
 Duruş kaydı + kademe + rapor
 
 ## Talep / kanıt
-- https://husseyinkaraoglu-alt.github.io/mini-lab/
+- https://huseyin-karaoglu.github.io/mini-lab/
 
 ## Risk
 Mini-lab'da zaten var; ayrı ürün gereksiz.
