@@ -60,15 +60,3 @@ Puanlama: talep %30 · farklılaşma %25 · düşük efor %15 · kişisel uyum %
 
 Bu bir niyet listesi değil, eleme dosyası. "Ele" kararı da bir sonuçtur: aynı işi yapan güçlü araç varsa
 oraya emek vermek kayıptır. Her dosyanın sonunda risk maddesi var; risk gerçekleşirse puan düşer.
-
-
-## Kurul
-
-4 rol (saha · ürün · uyum · red team) 30 fikri ayrı ayrı puanladı; nihai = 0,6 kendi + 0,4 kurul.
-Rapor: [analysis/panel-raporu.md](analysis/panel-raporu.md) · [site](https://huseyin-karaoglu.github.io/idea-atlas/panel.html)
-
-- ITP/MOP/SOP kanıt paketi üreteci: 84.2 (build)
-- OT/IT segmentasyon denetçisi: 80.9 (build)
-- Runbook/MOP tutarlılık denetçisi: 77.2 (pilot)
-- Kapasite what-if simülatörü: 77.0 (pilot)
-- Kabul kanıt sicili (foto/imza/ölçüm): 76.3 (pilot)
