@@ -1,0 +1,855 @@
+{
+ "ideas": [
+  {
+   "id": "agent-audit",
+   "ad": "Ajan koşu denetim izi",
+   "alan": "AI / LLM",
+   "problem": "Ajan ne yaptı, hangi aracı çağırdı, hangi dosyayı değiştirdi? Kanıt dağınık.",
+   "kullanici": "Ajan kullanan küçük ekipler; denetim isteyen kurumlar",
+   "mevcut": [
+    [
+     "Langfuse",
+     "https://langfuse.com/"
+    ],
+    [
+     "AgentOps (liste)",
+     "https://www.splunk.com/en_us/blog/learn/best-agent-observability-platforms.html"
+    ]
+   ],
+   "bosluk": "Gözlemlenebilirlik var; 'denetim dosyası' (imzalı, değiştirilemez, olay bazlı) yok.",
+   "mvp": "Ajan oturumundan JSONL olay kaydı + hash zinciri + tek sayfa rapor",
+   "kanit": [
+    "https://langfuse.com/"
+   ],
+   "efor": 10,
+   "skor": {
+    "talep": 4,
+    "fark": 2,
+    "efor": 3,
+    "uyum": 4,
+    "kanit": 3
+   },
+   "risk": "Langfuse/AgentOps aynı boşluğu kapatırsa değer düşer."
+  },
+  {
+   "id": "ai-eval-kit",
+   "ad": "Görev bazlı yerel model değerlendirme",
+   "alan": "AI / LLM",
+   "problem": "Model seçimi 'hissediyorum' ile yapılıyor; görev bazlı ölçüm yok.",
+   "kullanici": "Kendi modelini koşan ekipler",
+   "mevcut": [
+    [
+     "promptfoo",
+     "https://www.promptfoo.dev/"
+    ],
+    [
+     "Ragas/DeepEval (liste)",
+     "https://agnost.ai/blog/llm-evaluation-frameworks/"
+    ],
+    [
+     "Inspect (liste)",
+     "https://www.cognee.ai/llm-agent-evaluation-tools"
+    ]
+   ],
+   "bosluk": "Araçlar var; 'tehlikeli hata' (para/emniyet) kategorisi ve Türkçe görev seti yok.",
+   "mvp": "10 görevlik Türkçe set + tehlikeli hata sınıfı + maliyet/gecikme tablosu",
+   "kanit": [
+    "https://agnost.ai/blog/llm-evaluation-frameworks/"
+   ],
+   "efor": 7,
+   "skor": {
+    "talep": 3,
+    "fark": 2,
+    "efor": 4,
+    "uyum": 4,
+    "kanit": 3
+   },
+   "risk": "Kalabalık alan; farklılaşma yalnız dil/veri setinden gelir."
+  },
+  {
+   "id": "llm-budget",
+   "ad": "LLM iş yükü bütçe planlayıcı",
+   "alan": "AI / LLM",
+   "problem": "Bir ürünün aylık token maliyeti ve gecikmesi önceden bilinmiyor.",
+   "kullanici": "Ürün/teknik lider",
+   "mevcut": [
+    [
+     "LLM.co hesaplayıcı",
+     "https://llm.co/tools/llm-hosting-cost-calculator"
+    ],
+    [
+     "VRAM hesaplayıcı",
+     "https://benchlm.ai/tools/llm-vram-calculator"
+    ]
+   ],
+   "bosluk": "Tek istek hesabı var; kullanıcı×oturum×ay senaryosu ve bütçe uyarısı yok.",
+   "mvp": "Senaryo tablosu + ay sonu tahmini + eşik uyarısı",
+   "kanit": [
+    "https://llm.co/tools/llm-hosting-cost-calculator"
+   ],
+   "efor": 4,
+   "skor": {
+    "talep": 3,
+    "fark": 2,
+    "efor": 5,
+    "uyum": 4,
+    "kanit": 2
+   },
+   "risk": "Hesap makineleri çok; ürünleşmezse sadece içerik olur."
+  },
+  {
+   "id": "rag-audit",
+   "ad": "RAG kalite denetçisi",
+   "alan": "AI / LLM",
+   "problem": "RAG 'çalışıyor' görünüyor; recall, atıf ve halüsinasyon ölçülmüyor.",
+   "kullanici": "Kurumsal arama/Chatbot ekipleri",
+   "mevcut": [
+    [
+     "Ragas",
+     "https://docs.ragas.io/"
+    ],
+    [
+     "Değerlendirme listesi",
+     "https://www.evalshift.dev/blog/open-source-llm-evaluation-frameworks"
+    ]
+   ],
+   "bosluk": "Metrik var; 'kanıt zorunluluğu' (her cümle atıflı mı) denetimi paket değil.",
+   "mvp": "Altın set + recall/precision + atıf kapsamı raporu",
+   "kanit": [
+    "https://docs.ragas.io/"
+   ],
+   "efor": 8,
+   "skor": {
+    "talep": 3,
+    "fark": 2,
+    "efor": 3,
+    "uyum": 3,
+    "kanit": 3
+   },
+   "risk": "Ragas ekosistemi hızlı; niş kalma riski."
+  },
+  {
+   "id": "prompt-regress",
+   "ad": "Prompt regresyon dedektörü",
+   "alan": "AI / LLM",
+   "problem": "Prompt değişince hangi çıktıların bozulduğu görülmüyor.",
+   "kullanici": "Prompt/agent geliştiren ekip",
+   "mevcut": [
+    [
+     "promptfoo",
+     "https://www.promptfoo.dev/"
+    ],
+    [
+     "Langfuse eval",
+     "https://langfuse.com/docs"
+    ]
+   ],
+   "bosluk": "Diff/regresyon var; 'onaylı çıktı taban çizgisi' ve iş kuralı kontrolü zayıf.",
+   "mvp": "Taban çizgisi + semantik diff + kural ihlali listesi",
+   "kanit": [
+    "https://www.promptfoo.dev/"
+   ],
+   "efor": 6,
+   "skor": {
+    "talep": 2,
+    "fark": 1,
+    "efor": 4,
+    "uyum": 3,
+    "kanit": 2
+   },
+   "risk": "Doğrudan promptfoo ile çakışır."
+  },
+  {
+   "id": "model-router",
+   "ad": "Maliyet-duyarlı model yönlendirici",
+   "alan": "AI / LLM",
+   "problem": "Her istek en pahalı modele gidiyor; ucuz model çoğu işi görebilir.",
+   "kullanici": "API maliyeti yüksek ürünler",
+   "mevcut": [
+    [
+     "LiteLLM",
+     "https://docs.litellm.ai/"
+    ],
+    [
+     "OpenRouter",
+     "https://openrouter.ai/"
+    ]
+   ],
+   "bosluk": "Yönlendirme var; kalite taban çizgisi ve otomatik geri düşüş ölçümü zayıf.",
+   "mvp": "Kural + ölçümlü fallback + tasarruf raporu",
+   "kanit": [
+    "https://docs.litellm.ai/"
+   ],
+   "efor": 8,
+   "skor": {
+    "talep": 3,
+    "fark": 2,
+    "efor": 3,
+    "uyum": 3,
+    "kanit": 3
+   },
+   "risk": "Altyapı ürünü; güven ve ölçek gerekir."
+  },
+  {
+   "id": "cx-pack",
+   "ad": "ITP/MOP/SOP kanıt paketi üreteci",
+   "alan": "Devreye alma",
+   "problem": "Devreye alma dokümanları Word'de elle yazılıyor; her proje sıfırdan.",
+   "kullanici": "Devreye alma yöneticisi, yüklenici, işveren",
+   "mevcut": [
+    [
+     "CxAlloy (ticari)",
+     "https://www.cxalloy.com/"
+    ],
+    [
+     "EnerjiAtIT DC-OS (ticari)",
+     "https://energyatit.com/dc-os"
+    ]
+   ],
+   "bosluk": "Açık kaynak yok; ticari araçlar pahalı ve Türkçe değil.",
+   "mvp": "YAML→ITP/MOP/kanıt formu; PDF çıktı; 20 hazır şablon",
+   "kanit": [
+    "https://www.cxalloy.com/",
+    "https://icarusops.com/data-center-mop-guide/"
+   ],
+   "efor": 12,
+   "skor": {
+    "talep": 4,
+    "fark": 5,
+    "efor": 3,
+    "uyum": 5,
+    "kanit": 3
+   },
+   "risk": "Ticari oyunculara karşı dağıtım gücü; şablon kalitesi belirleyici."
+  },
+  {
+   "id": "cx-evidence",
+   "ad": "Kabul kanıt sicili (foto/imza/ölçüm)",
+   "alan": "Devreye alma",
+   "problem": "Kabul kanıtı e-postada, fotoğrafta, klasörde dağınık; denetimde toplanamıyor.",
+   "kullanici": "Devreye alma yöneticisi, işletme, denetçi",
+   "mevcut": [
+    [
+     "GLPI (varlık)",
+     "https://github.com/glpi-project/glpi"
+    ]
+   ],
+   "bosluk": "Varlık yönetimi var; 'test kanıtı' zinciri (kim, ne zaman, hangi ölçüm) yok.",
+   "mvp": "Test kaydı + kanıt eki + hash + dışa aktarım paketi",
+   "kanit": [
+    "https://github.com/glpi-project/glpi"
+   ],
+   "efor": 9,
+   "skor": {
+    "talep": 4,
+    "fark": 4,
+    "efor": 3,
+    "uyum": 5,
+    "kanit": 2
+   },
+   "risk": "Kurumsal satın alma süreci uzun; pilot gerekir."
+  },
+  {
+   "id": "capacity-whatif",
+   "ad": "Kapasite what-if simülatörü",
+   "alan": "Veri merkezi",
+   "problem": "'200 kW daha alır mı?' sorusu Excel ve tahminle yanıtlanıyor.",
+   "kullanici": "DC işletme/yatırım planlama",
+   "mevcut": [
+    [
+     "Ticari DCIM",
+     "https://www.itserva.com/blog/best-data-center-asset-management-software/"
+    ]
+   ],
+   "bosluk": "Ticari araçlarda var; açık kaynak ve hızlı senaryo yok.",
+   "mvp": "Rack/güç/soğutma modeli + 3 senaryo + darboğaz raporu",
+   "kanit": [
+    "https://arxiv.org/html/2103.02060v1"
+   ],
+   "efor": 10,
+   "skor": {
+    "talep": 4,
+    "fark": 4,
+    "efor": 3,
+    "uyum": 5,
+    "kanit": 2
+   },
+   "risk": "Girdi verisi müşteriden; danışmanlıkla paketlenmeli."
+  },
+  {
+   "id": "battery-lifecycle",
+   "ad": "UPS batarya ömür takibi",
+   "alan": "Veri merkezi",
+   "problem": "Batarya testleri kağıtta; değişim ne zaman, hangi banka, kanıtı ne?",
+   "kullanici": "Kritik tesis işletmesi",
+   "mevcut": [
+    [
+     "NUT (izleme)",
+     "https://networkupstools.org/"
+    ],
+    [
+     "NUT deposu",
+     "https://github.com/networkupstools/nut"
+    ]
+   ],
+   "bosluk": "NUT anlık izler; kapasite testi geçmişi ve ömür tahmini tutmaz.",
+   "mvp": "Test kaydı + direnç/kapasite eğrisi + değişim takvimi",
+   "kanit": [
+    "https://networkupstools.org/features.html"
+   ],
+   "efor": 7,
+   "skor": {
+    "talep": 4,
+    "fark": 4,
+    "efor": 4,
+    "uyum": 5,
+    "kanit": 2
+   },
+   "risk": "Test verisi girişi manuel; benimsenme disiplin ister."
+  },
+  {
+   "id": "dcim-lite",
+   "ad": "Küçük colo için DCIM-lite",
+   "alan": "Veri merkezi",
+   "problem": "50 rack'lik tesislerde varlık/kablo/güç kaydı Excel'de.",
+   "kullanici": "Küçük kolokasyon ve kurumsal DC",
+   "mevcut": [
+    [
+     "NetBox",
+     "https://netboxlabs.com/blog/open-source-dcim-tools/"
+    ],
+    [
+     "OpenDCIM",
+     "https://opendcim.org/"
+    ],
+    [
+     "GLPI",
+     "https://github.com/glpi-project/glpi"
+    ]
+   ],
+   "bosluk": "Araçlar var; kurulum ve model karmaşık. 'Tek dosya' basitlik yok.",
+   "mvp": "Rack görünümü + port/kablo + güç bütçesi; CSV içe aktarım",
+   "kanit": [
+    "https://netboxlabs.com/blog/open-source-dcim-tools/"
+   ],
+   "efor": 15,
+   "skor": {
+    "talep": 4,
+    "fark": 2,
+    "efor": 2,
+    "uyum": 5,
+    "kanit": 3
+   },
+   "risk": "NetBox/OpenDCIM karşısında zor; sadeleşme tek fark."
+  },
+  {
+   "id": "change-calendar",
+   "ad": "Bakım penceresi çakışma planlayıcı",
+   "alan": "Veri merkezi",
+   "problem": "Aynı gece üç ekip bakım planlıyor; biri ters gidince hepsi yarım.",
+   "kullanici": "İşletme/change yöneticisi",
+   "mevcut": [
+    [
+     "GLPI change",
+     "https://github.com/glpi-project/glpi"
+    ]
+   ],
+   "bosluk": "ITSM'de change var; 'saha penceresi + bağımlılık + yasak dönem' görünümü zayıf.",
+   "mvp": "Takvim + bağımlılık grafiği + çakışma uyarısı",
+   "kanit": [
+    "https://github.com/glpi-project/glpi"
+   ],
+   "efor": 6,
+   "skor": {
+    "talep": 3,
+    "fark": 3,
+    "efor": 4,
+    "uyum": 4,
+    "kanit": 2
+   },
+   "risk": "Takvim ürünü kolay kopyalanır."
+  },
+  {
+   "id": "tou-optimizer",
+   "ad": "Elektrik tarifesi / peak shaving planlayıcı",
+   "alan": "Enerji",
+   "problem": "Zaman tarifeli elektrikte yük kaydırma fırsatı ölçülmüyor.",
+   "kullanici": "Enerji yöneticisi, DC işletme",
+   "mevcut": [
+    [
+     "Ticari EMS",
+     "https://www.itserva.com/blog/best-data-center-asset-management-software/"
+    ]
+   ],
+   "bosluk": "Açık kaynak, tarife bazlı tasarruf hesabı yok.",
+   "mvp": "Tarife tanımı + yük profili + tasarruf simülasyonu",
+   "kanit": [],
+   "efor": 6,
+   "skor": {
+    "talep": 3,
+    "fark": 3,
+    "efor": 4,
+    "uyum": 4,
+    "kanit": 1
+   },
+   "risk": "Ülke tarifeleri sürekli değişir; veri bakımı yük."
+  },
+  {
+   "id": "cooling-model",
+   "ad": "Set-point / kWh etki modeli",
+   "alan": "Enerji",
+   "problem": "'1 °C düşürürsek ne olur?' sorusu ölçümsüz yanıtlanıyor.",
+   "kullanici": "DC işletme, enerji sorumlusu",
+   "mevcut": [
+    [
+     "ASHRAE rehberi",
+     "https://www.ashrae.org/"
+    ]
+   ],
+   "bosluk": "Rehber var; tesise özel hızlı model/hesap yok.",
+   "mvp": "Basit ısı dengesi + kWh/°C katsayısı + uyarı",
+   "kanit": [],
+   "efor": 8,
+   "skor": {
+    "talep": 3,
+    "fark": 3,
+    "efor": 3,
+    "uyum": 4,
+    "kanit": 1
+   },
+   "risk": "Model hatası yanlış karar üretir; belirsizlik açık yazılmalı."
+  },
+  {
+   "id": "nis2-wizard",
+   "ad": "NIS2 kapsam + gap sihirbazı",
+   "alan": "Güvenlik / Uyum",
+   "problem": "Kapsamda mıyım, hangi maddeler eksik? Danışman olmadan yanıt zor.",
+   "kullanici": "KOBİ/orta ölçek BT ve uyum sorumlusu",
+   "mevcut": [
+    [
+     "nisd2.eu ücretsiz araç",
+     "https://nisd2.eu/en/wiki/implementation/nis2-gap-assessment"
+    ],
+    [
+     "Advisera",
+     "https://advisera.com/tools/nis-2-gap-analysis-tool/"
+    ],
+    [
+     "Cyberday",
+     "https://www.cyberday.ai/assessment/nis2-directive"
+    ]
+   ],
+   "bosluk": "Genel anketler var; veri merkezi/barındırma senaryosu ve kanıt eşlemesi yok.",
+   "mvp": "Sektör bazlı soru seti + kanıt listesi + yol haritası",
+   "kanit": [
+    "https://nisd2.eu/en/wiki/implementation/nis2-gap-assessment"
+   ],
+   "efor": 5,
+   "skor": {
+    "talep": 4,
+    "fark": 2,
+    "efor": 5,
+    "uyum": 3,
+    "kanit": 3
+   },
+   "risk": "Ücretsiz araçlar fiyat baskısı; farklılaşma niş sektörde."
+  },
+  {
+   "id": "iso27-binder",
+   "ad": "ISO 27001 kanıt klasörü",
+   "alan": "Güvenlik / Uyum",
+   "problem": "Denetçi 'göster' diyor; dokümanlar 12 klasörde dağınık.",
+   "kullanici": "ISMS sorumlusu",
+   "mevcut": [
+    [
+     "Ticari ISMS",
+     "https://advisera.com/"
+    ]
+   ],
+   "bosluk": "Uyum platformları pahalı; 'kontrol→kanıt→sürüm' eşlemesi açık kaynak değil.",
+   "mvp": "Kontrol listesi + kanıt bağlantısı + eksik raporu",
+   "kanit": [],
+   "efor": 8,
+   "skor": {
+    "talep": 3,
+    "fark": 3,
+    "efor": 3,
+    "uyum": 3,
+    "kanit": 1
+   },
+   "risk": "Danışmanlık pazarıyla çakışır."
+  },
+  {
+   "id": "dora-register",
+   "ad": "DORA ICT tedarikçi kaydı",
+   "alan": "Güvenlik / Uyum",
+   "problem": "Bankalara hizmet veren DC, DORA sözleşme ve kayıt şartlarını tutmak zorunda.",
+   "kullanici": "Kolokasyon/barındırma sağlayıcı, finans müşterisi",
+   "mevcut": [
+    [
+     "Ticari GRC",
+     "https://advisera.com/"
+    ]
+   ],
+   "bosluk": "Açık kaynak yok; KOBİ ölçeğinde basit kayıt aracı yok.",
+   "mvp": "Tedarikçi kaydı + sözleşme madde kontrolü + çıkış planı",
+   "kanit": [],
+   "efor": 6,
+   "skor": {
+    "talep": 3,
+    "fark": 4,
+    "efor": 4,
+    "uyum": 4,
+    "kanit": 1
+   },
+   "risk": "Hukuki yorum gerektirir; 'hukuki görüş değildir' sınırı şart."
+  },
+  {
+   "id": "ot-segcheck",
+   "ad": "OT/IT segmentasyon denetçisi",
+   "alan": "Güvenlik / Uyum",
+   "problem": "BMS/SCADA'nın BT'den yalıtıldığı iddia ediliyor; kanıtı yok.",
+   "kullanici": "Kritik tesis BT/OT güvenliği",
+   "mevcut": [
+    [
+     "Nessus/ticari tarayıcı",
+     "https://www.tenable.com/"
+    ]
+   ],
+   "bosluk": "Tarayıcılar OT'de riskli; kural/firewall yapılandırmasından statik denetim yok.",
+   "mvp": "Firewall/switch config + beklenen akış → fazla izin raporu",
+   "kanit": [],
+   "efor": 7,
+   "skor": {
+    "talep": 4,
+    "fark": 5,
+    "efor": 4,
+    "uyum": 4,
+    "kanit": 1
+   },
+   "risk": "Config formatları çok; başlangıçta tek üretici (Cisco/Aruba) hedeflenmeli."
+  },
+  {
+   "id": "cra-sbom",
+   "ad": "CRA / SBOM hazırlık kontrolü",
+   "alan": "Güvenlik / Uyum",
+   "problem": "CRA 2027'de ürün güvenliği şartları getiriyor; SBOM ve destek süresi hazır mı?",
+   "kullanici": "Donanım/yazılım üreticisi KOBİ",
+   "mevcut": [
+    [
+     "Syft (SBOM)",
+     "https://github.com/anchore/syft"
+    ]
+   ],
+   "bosluk": "SBOM üretimi var; CRA gereksinim eşlemesi ve boşluk raporu yok.",
+   "mvp": "SBOM içe al + CRA madde kontrol listesi + boşluk raporu",
+   "kanit": [
+    "https://github.com/anchore/syft"
+   ],
+   "efor": 6,
+   "skor": {
+    "talep": 2,
+    "fark": 4,
+    "efor": 4,
+    "uyum": 3,
+    "kanit": 2
+   },
+   "risk": "Düzenleme takvimi kayarsa talep gecikir."
+  },
+  {
+   "id": "incident-clock",
+   "ad": "24/72 saat olay sayacı ve bildirim paketi",
+   "alan": "Güvenlik / Uyum",
+   "problem": "Olay anında süre işliyor; şablon ve kanıt yok.",
+   "kullanici": "NIS2/DORA kapsamındaki sağlayıcı",
+   "mevcut": [
+    [
+     "Ticari olay yönetimi",
+     "https://advisera.com/"
+    ]
+   ],
+   "bosluk": "Sayaç mini-lab'da var; bildirim metni + kanıt paketi ürün değil.",
+   "mvp": "Olay kaydı + sayaç + şablon + dışa aktarım",
+   "kanit": [
+    "https://husseyinkaraoglu-alt.github.io/mini-lab/"
+   ],
+   "efor": 4,
+   "skor": {
+    "talep": 3,
+    "fark": 2,
+    "efor": 5,
+    "uyum": 4,
+    "kanit": 2
+   },
+   "risk": "Küçük özellik; tek başına ürün olmayabilir."
+  },
+  {
+   "id": "claim-audit",
+   "ad": "CV iddia-kanıt denetçisi",
+   "alan": "Kariyer",
+   "problem": "CV'deki her iddianın kanıtı yok; mülakatta 'göster' sorusunda düşüyor.",
+   "kullanici": "İş arayan profesyonel, kariyer koçu",
+   "mevcut": [
+    [
+     "ATS kontrol araçları",
+     "https://www.jobscan.co/"
+    ]
+   ],
+   "bosluk": "ATS uyumu var; 'iddia→kanıt' eşlemesi ve boşluk haritası yok.",
+   "mvp": "CV metni → iddia çıkarımı → kanıt etiketi → eksik listesi",
+   "kanit": [],
+   "efor": 6,
+   "skor": {
+    "talep": 3,
+    "fark": 4,
+    "efor": 4,
+    "uyum": 5,
+    "kanit": 1
+   },
+   "risk": "NLP kalitesi; LLM maliyeti."
+  },
+  {
+   "id": "jd-skills",
+   "ad": "İlan→beceri haritası",
+   "alan": "Kariyer",
+   "problem": "Hangi beceri gerçekten isteniyor? 200 ilanı elle okumak imkânsız.",
+   "kullanici": "İş arayan, İK, eğitim planlayıcı",
+   "mevcut": [
+    [
+     "ESCOX (akademik)",
+     "https://www.sciencedirect.com/science/article/pii/S2665963825000326"
+    ],
+    [
+     "skill_gap_analysis",
+     "https://github.com/skill-gap-dev/skill_gap_analysis"
+    ]
+   ],
+   "bosluk": "Genel araçlar var; sektör/rol bazlı Türkçe+Körfez ilan seti ve ağırlıklandırma yok.",
+   "mvp": "İlan seti → beceri frekansı → öğrenme planı",
+   "kanit": [
+    "https://github.com/skill-gap-dev/skill_gap_analysis"
+   ],
+   "efor": 7,
+   "skor": {
+    "talep": 4,
+    "fark": 3,
+    "efor": 4,
+    "uyum": 5,
+    "kanit": 2
+   },
+   "risk": "İlan siteleri bot engeli; veri toplama kırılgan."
+  },
+  {
+   "id": "interview-bank",
+   "ad": "İlan bazlı mülakat soru bankası",
+   "alan": "Kariyer",
+   "problem": "Mülakata hazırlık genel sorularla yapılıyor; ilana özel değil.",
+   "kullanici": "İş arayan",
+   "mevcut": [
+    [
+     "Genel soru listeleri",
+     "https://www.indeed.com/career-advice/interviewing"
+    ]
+   ],
+   "bosluk": "İlan metninden soru üretimi ve kanıt eşlemesi yok.",
+   "mvp": "İlan + CV → 20 soru + kanıt önerisi",
+   "kanit": [],
+   "efor": 5,
+   "skor": {
+    "talep": 3,
+    "fark": 3,
+    "efor": 4,
+    "uyum": 4,
+    "kanit": 1
+   },
+   "risk": "LLM ile kolay kopyalanır."
+  },
+  {
+   "id": "salary-map",
+   "ad": "Bölge/rol ücret bandı",
+   "alan": "Kariyer",
+   "problem": "TR/Körfez/AB karşılaştırması dağınık ve güvenilmez.",
+   "kullanici": "İş arayan, İK",
+   "mevcut": [
+    [
+     "Glassdoor",
+     "https://www.glassdoor.com/"
+    ],
+    [
+     "Levels.fyi",
+     "https://www.levels.fyi/"
+    ]
+   ],
+   "bosluk": "Genel platformlar var; DC/kritik tesis rolü için ince veri yok.",
+   "mvp": "Kaynak derleme + aralık tablosu + belirsizlik notu",
+   "kanit": [
+    "https://www.levels.fyi/"
+   ],
+   "efor": 10,
+   "skor": {
+    "talep": 4,
+    "fark": 2,
+    "efor": 2,
+    "uyum": 4,
+    "kanit": 2
+   },
+   "risk": "Veri lisansı ve güvenilirlik; yanlış rakam itibar yakar."
+  },
+  {
+   "id": "portfolio-gen",
+   "ad": "Kanıt portfolyosu üreteci",
+   "alan": "Kariyer",
+   "problem": "Projeler var; işe alan kişiye gösterilecek tek sayfa yok.",
+   "kullanici": "Teknik iş arayan",
+   "mevcut": [
+    [
+     "GitHub Pages",
+     "https://pages.github.com/"
+    ]
+   ],
+   "bosluk": "Site kurulur; 'iddia+kanıt+canlı link' şablonu ve otomatik doğrulama yok.",
+   "mvp": "JSON→site + link sağlık kontrolü + kanıt sayacı",
+   "kanit": [
+    "https://husseyinkaraoglu-alt.github.io/mini-lab/"
+   ],
+   "efor": 5,
+   "skor": {
+    "talep": 3,
+    "fark": 3,
+    "efor": 5,
+    "uyum": 5,
+    "kanit": 2
+   },
+   "risk": "Herkes yapabilir; fark kanıt disiplininde."
+  },
+  {
+   "id": "runbook-lint",
+   "ad": "Runbook/MOP tutarlılık denetçisi",
+   "alan": "Operasyon",
+   "problem": "MOP'larda eksik rollback, sahipsiz adım, belirsiz kriter var.",
+   "kullanici": "İşletme/kalite yöneticisi",
+   "mevcut": [
+    [
+     "Markdown linter",
+     "https://github.com/DavidAnson/markdownlint"
+    ]
+   ],
+   "bosluk": "Metin linter var; 'operasyonel eksik' (rollback, checkpoint, sahip) denetimi yok.",
+   "mvp": "MOP şablonu + kural seti + eksik raporu",
+   "kanit": [
+    "https://icarusops.com/data-center-mop-guide/"
+   ],
+   "efor": 5,
+   "skor": {
+    "talep": 3,
+    "fark": 4,
+    "efor": 5,
+    "uyum": 5,
+    "kanit": 2
+   },
+   "risk": "Küçük araç; danışmanlıkla anlam kazanır."
+  },
+  {
+   "id": "handover-kit",
+   "ad": "Vardiya devir paketi",
+   "alan": "Operasyon",
+   "problem": "Devir sözlü; açık iş ertesi gün kayboluyor.",
+   "kullanici": "Vardiya lideri",
+   "mevcut": [
+    [
+     "Ticari eLog",
+     "https://www.opsanalytics.com/"
+    ]
+   ],
+   "bosluk": "Basit, açık kaynak devir formu ve otomatik özet yok.",
+   "mvp": "Devir formu + açık iş listesi + imza + arşiv",
+   "kanit": [],
+   "efor": 4,
+   "skor": {
+    "talep": 3,
+    "fark": 3,
+    "efor": 5,
+    "uyum": 4,
+    "kanit": 1
+   },
+   "risk": "Basit özellik; büyük ITSM tarafından yutulur."
+  },
+  {
+   "id": "spare-parts",
+   "ad": "Kritik yedek parça öngörüsü",
+   "alan": "Operasyon",
+   "problem": "Hangi parçadan kaç adet tutulmalı? Karar hisse dayalı.",
+   "kullanici": "DC işletme, satın alma",
+   "mevcut": [
+    [
+     "Ticari EAM",
+     "https://www.ibm.com/products/maximo"
+    ]
+   ],
+   "bosluk": "EAM var; tedarik süresi × arıza hızı hesabı açık kaynak değil.",
+   "mvp": "Parça listesi + MTBF + tedarik süresi → stok seviyesi",
+   "kanit": [],
+   "efor": 5,
+   "skor": {
+    "talep": 3,
+    "fark": 3,
+    "efor": 5,
+    "uyum": 5,
+    "kanit": 1
+   },
+   "risk": "Veri girişi; müşteri disiplini gerekir."
+  },
+  {
+   "id": "vendor-access",
+   "ad": "Tedarikçi refakat kaydı",
+   "alan": "Operasyon",
+   "problem": "Kim, ne zaman, hangi alana girdi? Kağıt defter.",
+   "kullanici": "Tesis güvenliği",
+   "mevcut": [
+    [
+     "Ticari ziyaretçi sistemi",
+     "https://www.hidglobal.com/"
+    ]
+   ],
+   "bosluk": "Fiziksel güvenlik sistemleri pahalı; açık kaynak basit kayıt yok.",
+   "mvp": "Ziyaret kaydı + erişim alanı + iş sonrası kontrol",
+   "kanit": [],
+   "efor": 3,
+   "skor": {
+    "talep": 2,
+    "fark": 2,
+    "efor": 5,
+    "uyum": 4,
+    "kanit": 1
+   },
+   "risk": "Kolay kopyalanır; güvenlik beklentisi yüksek."
+  },
+  {
+   "id": "sla-credit",
+   "ad": "SLA kredi hesaplayıcı",
+   "alan": "Operasyon",
+   "problem": "Duruş sonrası kredi hesabı elle yapılıyor; itirazda tartışma.",
+   "kullanici": "Hizmet yöneticisi, müşteri",
+   "mevcut": [
+    [
+     "Ticari SLA araçları",
+     "https://www.atlassian.com/software/jira-service-management"
+    ]
+   ],
+   "bosluk": "Basit, denetlenebilir hesap ve rapor yok.",
+   "mvp": "Duruş kaydı + kademe + rapor",
+   "kanit": [
+    "https://husseyinkaraoglu-alt.github.io/mini-lab/"
+   ],
+   "efor": 3,
+   "skor": {
+    "talep": 2,
+    "fark": 1,
+    "efor": 5,
+    "uyum": 3,
+    "kanit": 2
+   },
+   "risk": "Mini-lab'da zaten var; ayrı ürün gereksiz."
+  }
+ ]
+}
