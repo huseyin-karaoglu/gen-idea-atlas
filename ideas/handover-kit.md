@@ -9,7 +9,7 @@ Devir sözlü; açık iş ertesi gün kayboluyor.
 Vardiya lideri
 
 ## Mevcut çözümler
-- [Ticari eLog](https://www.opsanalytics.com/)
+- [Açık kaynak ITSM (GLPI)](https://glpi-project.org/)
 
 ## Boşluk
 Basit, açık kaynak devir formu ve otomatik özet yok.

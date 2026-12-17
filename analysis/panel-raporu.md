@@ -1,12 +1,13 @@
 # Kurul raporu — 4 rol, 30 fikir
 
 Kurul: saha/devreye alma · ürün-pazar · uyum-denetim · red team.
-Nihai puan = 0,6 × kendi puanım + 0,4 × kurul puanı. Amaç fikirleri öldürmek değil,
+Nihai puan = 0,6 × kendi puanım + 0,4 × kurul puanı (kurul puanı hakem başına z-normalize edilir;
+tabloda "ham → z" olarak görünür). Amaç fikirleri öldürmek değil,
 **hangi fikrin tek kişiyle 2 haftada ayağa kalkacağını** ayıklamak.
 
 ## Sıralama
 
-| # | Fikir | Alan | Kendi | Kurul | Nihai | Karar |
+| # | Fikir | Alan | Kendi | Kurul (ham → z) | Nihai | Karar |
 |---|---|---|---|---|---|---|
 | 1 | [ITP/MOP/SOP kanıt paketi üreteci](ideas/cx-pack.md) | Devreye alma | 84.0 | 85 → 84.6 | **84.2** | build |
 | 2 | [OT/IT segmentasyon denetçisi](ideas/ot-seg-check.md) | Güvenlik / Uyum | 79.0 | 68 → 83.8 | **80.9** | build |
@@ -74,7 +75,7 @@ Nihai puan = 0,6 × kendi puanım + 0,4 × kurul puanı. Amaç fikirleri öldür
 
 ## Kurul notları
 
-4 rol, 30 fikir. Red team 6 AI fikrinin hiçbirini geçirmedi (en yüksek 45). Ürün hakemi puanlarının sistematik 10-20 düşük olduğunu belirtti; hakem başına z-normalizasyon uygulandı. Ortak bulgu: &#x27;Talep/kanıt&#x27; alanlarında rakip URL&#x27;si var, talep kanıtı yok.
+4 rol, 30 fikir. Red team 6 AI fikrinin hiçbirini geçirmedi (en yüksek 45). Ürün hakemi puanlarının sistematik 10-20 düşük olduğunu belirtti; hakem başına z-normalizasyon uygulandı. Ortak bulgu: 'Talep/kanıt' alanlarında rakip URL'si var, talep kanıtı yok.
 
 ## Karar
 

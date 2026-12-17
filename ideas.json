@@ -757,8 +757,8 @@
    "kullanici": "Vardiya lideri",
    "mevcut": [
     [
-     "Ticari eLog",
-     "https://www.opsanalytics.com/"
+     "Açık kaynak ITSM (GLPI)",
+     "https://glpi-project.org/"
     ]
    ],
    "bosluk": "Basit, açık kaynak devir formu ve otomatik özet yok.",
@@ -833,7 +833,7 @@
    "mevcut": [
     [
      "Ticari SLA araçları",
-     "https://www.atlassian.com/software/jira-service-management"
+     "https://www.atlassian.com/software/jira/service-management"
     ]
    ],
    "bosluk": "Basit, denetlenebilir hesap ve rapor yok.",

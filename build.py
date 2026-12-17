@@ -161,6 +161,15 @@ def build() -> int:
                 f'Efor {i["skor"]["efor"]} · Uyum {i["skor"]["uyum"]} · Kanıt {i["skor"]["kanit"]}</p>')
         (SITE / f"{i['id']}.html").write_text(page(i["ad"], body), encoding="utf-8")
 
+    # Eski üretim artıklarını temizle (rename sonrası kopyalar kalmasın)
+    valid = {i["id"] for i in ideas}
+    for p in (ROOT / "ideas").glob("*.md"):
+        if p.stem not in valid:
+            p.unlink()
+    for p in SITE.glob("*.html"):
+        if p.stem not in valid | {"index", "panel", "404"}:
+            p.unlink()
+
     top = ideas[0]
     index = (f'<h1>Fikir Atlası</h1><p class="sub">30 fikir, ayrı ayrı araştırıldı; rakip, boşluk, MVP ve kanıtla '
              f'puanlandı. Yöntem: talep %30 · farklılaşma %25 · düşük efor %15 · kişisel uyum %20 · kanıt %10.'
@@ -170,11 +179,42 @@ def build() -> int:
              f'<div><b>{len({i["alan"] for i in ideas})}</b><span>alan</span></div>'
              f'<div><b>{sum(1 for i in ideas if karar(i)=="Yap")}</b><span>yap</span></div>'
              f'<div><b>{sum(1 for i in ideas if karar(i)=="Pilot")}</b><span>pilot</span></div>'
+             f'<div><b>{sum(1 for i in ideas if karar(i)=="İzle")}</b><span>izle</span></div>'
              f'<div><b>{sum(1 for i in ideas if karar(i)=="Ele")}</b><span>ele</span></div></div>'
              f'<p class="sub">En yüksek: <b>{html.escape(top["ad"])}</b> ({score(top)}/100)</p>'
              f'<table><thead><tr><th>#</th><th>Fikir</th><th>Puan</th><th>Efor</th><th>Karar</th></tr></thead>'
              f'<tbody>{"".join(rows)}</tbody></table>')
     (SITE / "index.html").write_text(page("Fikir Atlası — 30 fikir", index), encoding="utf-8")
+
+    # sitemap + 404 (alt sitelerde de kendi 404'ü olsun)
+    urls = [f"https://huseyin-karaoglu.github.io/gen-idea-atlas/",
+            f"https://huseyin-karaoglu.github.io/gen-idea-atlas/panel.html"] + \
+           [f"https://huseyin-karaoglu.github.io/gen-idea-atlas/{i['id']}.html" for i in ideas]
+    sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+               '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+               "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n")
+    (SITE / "sitemap.xml").write_text(sitemap, encoding="utf-8")
+    notfound = page("Sayfa bulunamadı", '<h1>Sayfa bulunamadı</h1>'
+                    '<p class="sub">Aradığınız sayfa yok. <a href="index.html">Fikir atlasına dönün</a>.</p>')
+    (SITE / "404.html").write_text(notfound, encoding="utf-8")
+
+    # Kurul bölümü build'in parçası olsun (panel_merge README'yi ezmesin)
+    panel = {}
+    pp = ROOT / "analysis" / "panel.json"
+    if pp.exists():
+        panel = {r["id"]: r for r in json.loads(pp.read_text(encoding="utf-8")).get("reviews", [])}
+    norm = {}
+    np_ = ROOT / "analysis" / "panel-norm.json"
+    if np_.exists():
+        norm = json.loads(np_.read_text(encoding="utf-8"))
+    kurul = ""
+    if panel:
+        sıra = sorted(ideas, key=lambda i: 0.6 * score(i) + 0.4 * norm.get(i["id"], score(i)), reverse=True)
+        lines = [f"- {i['ad']}: {panel[i['id']]['verdict']} (ham {panel[i['id']]['score']})"
+                 for i in sıra if i["id"] in panel]
+        kurul = ("## Kurul\n\n4 rol (saha · ürün · uyum · red team) 30 fikri puanladı; nihai = 0,6 kendi + "
+                 "0,4 kurul (hakem başına z-normalize). Rapo: [analysis/panel-raporu.md](analysis/panel-raporu.md) · "
+                 "[panel.html](https://huseyin-karaoglu.github.io/gen-idea-atlas/panel.html)\n\n" + "\n".join(lines) + "\n\n")
 
     readme = f"""# Fikir Atlası — 30 proje fikri
 
@@ -184,7 +224,7 @@ Puanlama: talep %30 · farklılaşma %25 · düşük efor %15 · kişisel uyum %
 **Site:** https://huseyin-karaoglu.github.io/gen-idea-atlas/ · **Tartışma:** [analysis/tartisma.md](analysis/tartisma.md)
 **Adlandırma:** [`<alan>-<konu>-<tip>`](standards/repo-naming.md) standardına uyar.
 
-## Sıralama
+{kurul}## Sıralama
 
 {table(ideas)}
 

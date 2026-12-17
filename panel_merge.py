@@ -42,6 +42,9 @@ def load() -> dict:
         row = dict(r)
         row["norm"] = round(max(0.0, min(100.0, 70 + 10 * z)), 1)
         out[row["id"]] = row
+    # build.py'nin kurul sıralaması için normalize puanları diske yaz
+    (PANEL.parent / "panel-norm.json").write_text(
+        json.dumps({k: v["norm"] for k, v in out.items()}, ensure_ascii=False, indent=1), encoding="utf-8")
     return out
 
 
@@ -72,12 +75,13 @@ def main() -> int:
     report = f"""# Kurul raporu — 4 rol, 30 fikir
 
 Kurul: saha/devreye alma · ürün-pazar · uyum-denetim · red team.
-Nihai puan = 0,6 × kendi puanım + 0,4 × kurul puanı. Amaç fikirleri öldürmek değil,
+Nihai puan = 0,6 × kendi puanım + 0,4 × kurul puanı (kurul puanı hakem başına z-normalize edilir;
+tabloda "ham → z" olarak görünür). Amaç fikirleri öldürmek değil,
 **hangi fikrin tek kişiyle 2 haftada ayağa kalkacağını** ayıklamak.
 
 ## Sıralama
 
-| # | Fikir | Alan | Kendi | Kurul | Nihai | Karar |
+| # | Fikir | Alan | Kendi | Kurul (ham → z) | Nihai | Karar |
 |---|---|---|---|---|---|---|
 {chr(10).join(rows)}
 
@@ -95,7 +99,7 @@ Nihai puan = 0,6 × kendi puanım + 0,4 × kurul puanı. Amaç fikirleri öldür
 
 ## Kurul notları
 
-{html.escape(str(data.get('notes',''))).replace(chr(10), chr(10))}
+{str(data.get('notes',''))}
 
 ## Karar
 
@@ -115,27 +119,14 @@ Bu üçü için repo açılır; geri kalanlar `İzle`/`Ele` olarak dosyalarında
     )
     page_body = (
         f'<p class="sub"><a href="index.html">← tüm fikirler</a> · kurul değerlendirmesi</p>'
-        f'<h1>Kurul raporu</h1><p class="sub">4 rol · 30 fikir · nihai = 0,6 kendi + 0,4 kurul</p>'
+        f'<h1>Kurul raporu</h1><p class="sub">4 rol · 30 fikir · nihai = 0,6 kendi + 0,4 kurul (z-normalize; tabloda ham → z)</p>'
         f'<table><thead><tr><th>#</th><th>Fikir</th><th>Kendi</th><th>Kurul</th><th>Nihai</th>'
         f'<th>Karar</th><th>Gerekçe</th></tr></thead><tbody>{cards}</tbody></table>'
         f'<p class="sub"><a href="https://github.com/huseyin-karaoglu/gen-idea-atlas/blob/main/analysis/panel-raporu.md">Markdown rapor</a></p>'
     )
     (build.SITE / "panel.html").write_text(build.page("Kurul raporu", page_body), encoding="utf-8")
 
-    readme = (build.ROOT / "README.md").read_text(encoding="utf-8")
-    marker = "## Kurul"
-    if marker not in readme:
-        readme += f"""
-
-## Kurul
-
-4 rol (saha · ürün · uyum · red team) 30 fikri ayrı ayrı puanladı; nihai = 0,6 kendi + 0,4 kurul.
-Rapor: [analysis/panel-raporu.md](analysis/panel-raporu.md) · [site](https://huseyin-karaoglu.github.io/gen-idea-atlas/panel.html)
-
-{chr(10).join(f"- {i['ad']}: {final(i, panel.get(i['id']))} ({panel.get(i['id'],{}).get('verdict','—')})" for i in ranked[:5])}
-"""
-        (build.ROOT / "README.md").write_text(readme, encoding="utf-8")
-
+    readme = (build.ROOT / "README.md")
     top = ranked[0]
     print(f"OK: panel işlendi · top {top['id']} ({final(top, panel.get(top['id']))}) · kill {len(kills)}")
     return 0

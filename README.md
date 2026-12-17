@@ -6,6 +6,41 @@ Puanlama: talep %30 · farklılaşma %25 · düşük efor %15 · kişisel uyum %
 **Site:** https://huseyin-karaoglu.github.io/gen-idea-atlas/ · **Tartışma:** [analysis/tartisma.md](analysis/tartisma.md)
 **Adlandırma:** [`<alan>-<konu>-<tip>`](standards/repo-naming.md) standardına uyar.
 
+## Kurul
+
+4 rol (saha · ürün · uyum · red team) 30 fikri puanladı; nihai = 0,6 kendi + 0,4 kurul (hakem başına z-normalize). Rapo: [analysis/panel-raporu.md](analysis/panel-raporu.md) · [panel.html](https://huseyin-karaoglu.github.io/gen-idea-atlas/panel.html)
+
+- ITP/MOP/SOP kanıt paketi üreteci: build (ham 85)
+- OT/IT segmentasyon denetçisi: build (ham 68)
+- Runbook/MOP tutarlılık denetçisi: pilot (ham 72)
+- Kapasite what-if simülatörü: pilot (ham 71)
+- UPS batarya ömür takibi: pilot (ham 60)
+- Kabul kanıt sicili (foto/imza/ölçüm): pilot (ham 68)
+- DORA ICT tedarikçi kaydı: pilot (ham 55)
+- Ajan koşu denetim izi: pilot (ham 45)
+- Kanıt portfolyosu üreteci: pilot (ham 56)
+- CV iddia-kanıt denetçisi: pilot (ham 54)
+- İlan→beceri haritası: izle (ham 43)
+- 24/72 saat olay sayacı ve bildirim paketi: build (ham 64)
+- Elektrik tarifesi / peak shaving planlayıcı: pilot (ham 47)
+- CRA / SBOM hazırlık kontrolü: pilot (ham 46)
+- Kritik yedek parça öngörüsü: kill (ham 46)
+- Görev bazlı yerel model değerlendirme: kill (ham 27)
+- NIS2 kapsam + gap sihirbazı: kill (ham 31)
+- LLM iş yükü bütçe planlayıcı: kill (ham 22)
+- Bakım penceresi çakışma planlayıcı: kill (ham 27)
+- Vardiya devir paketi: kill (ham 37)
+- İlan bazlı mülakat soru bankası: kill (ham 37)
+- Set-point / kWh etki modeli: kill (ham 30)
+- Küçük colo için DCIM-lite: kill (ham 20)
+- ISO 27001 kanıt klasörü: kill (ham 34)
+- RAG kalite denetçisi: kill (ham 18)
+- Maliyet-duyarlı model yönlendirici: kill (ham 12)
+- Bölge/rol ücret bandı: kill (ham 22)
+- SLA kredi hesaplayıcı: kill (ham 45)
+- Tedarikçi refakat kaydı: kill (ham 29)
+- Prompt regresyon dedektörü: kill (ham 8)
+
 ## Sıralama
 
 | # | Fikir | Alan | Puan | Efor (gün) | Karar |

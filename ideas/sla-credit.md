@@ -9,7 +9,7 @@ Duruş sonrası kredi hesabı elle yapılıyor; itirazda tartışma.
 Hizmet yöneticisi, müşteri
 
 ## Mevcut çözümler
-- [Ticari SLA araçları](https://www.atlassian.com/software/jira-service-management)
+- [Ticari SLA araçları](https://www.atlassian.com/software/jira/service-management)
 
 ## Boşluk
 Basit, denetlenebilir hesap ve rapor yok.
