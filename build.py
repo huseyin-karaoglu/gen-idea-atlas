@@ -172,7 +172,8 @@ def build() -> int:
 
     top = ideas[0]
     index = (f'<h1>Fikir Atlası</h1><p class="sub">30 fikir, ayrı ayrı araştırıldı; rakip, boşluk, MVP ve kanıtla '
-             f'puanlandı. Yöntem: talep %30 · farklılaşma %25 · düşük efor %15 · kişisel uyum %20 · kanıt %10.'
+             f'puanlandı. Yöntem: talep %30 · farklılaşma %25 · düşük efor %15 · kişisel uyum %20 · kanıt %10. '
+             f'Karar sütunu <b>puan eşiğidir</b>; kurul oylaması için <a href="panel.html">panel</a>.</p>'
              f'<br><b>Kurul:</b> 4 rol 30 fikri puanladı → <a href="panel.html">kurul raporu</a> · '
              f'<a href="https://github.com/huseyin-karaoglu/gen-idea-atlas/blob/main/analysis/karar.md">karar kaydı</a></p>'
              f'<div class="stats"><div><b>{len(ideas)}</b><span>fikir</span></div>'
