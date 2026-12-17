@@ -6,10 +6,10 @@ Tarih: 2026-12-16 · Girdi: [panel-raporu.md](panel-raporu.md) · Yöntem: 0,6 k
 
 | Fikir | Nihai | Karar | Neden |
 |---|---|---|---|
-| cx-pack | 84,2 | **İnşa edildi → `cx-kit`** | Açık kaynak boşluk + çıktı dosya + saha dili; kurul "runbook-lint aynı CLI'da" dedi, birleştirildi. |
-| ot-segcheck | 80,9 | **İnşa edildi** | Denetimde gösterilebilir çıktı; üç durumlu rapor + hash + feragat. |
-| runbook-lint | 77,2 | cx-kit içinde `lint` komutu | Aynı MOP domaini; ayrı repo bakım yükü. |
-| cx-evidence | 76,3 | cx-kit içinde `evidence` komutu | Kurul: "ayrı ürün değil, kanıt modülü." |
+| cx-pack | 84,2 | **İnşa edildi → `dc-commissioning-kit`** | Açık kaynak boşluk + çıktı dosya + saha dili; kurul "runbook-lint aynı CLI'da" dedi, birleştirildi. |
+| ot-seg-check | 80,9 | **İnşa edildi** | Denetimde gösterilebilir çıktı; üç durumlu rapor + hash + feragat. |
+| runbook-lint | 77,2 | dc-commissioning-kit içinde `lint` komutu | Aynı MOP domaini; ayrı repo bakım yükü. |
+| cx-evidence | 76,3 | dc-commissioning-kit içinde `evidence` komutu | Kurul: "ayrı ürün değil, kanıt modülü." |
 | capacity-whatif | 77,0 | Beklemede | Kurul: "açık kaynak var" iddiası yanlış; fark fiziksel darboğaz raporunda. |
 | battery-lifecycle | 76,3 | Beklemede | Manuel veri girişi disiplini çözülmeden ölür. |
 
@@ -20,8 +20,8 @@ En sert üç: `prompt-regress` (promptfoo'nun alt kümesi), `model-router` (Lite
 
 ## Doğrulanan testler
 
-- `cx-kit`: 7 test (YAML ayrıştırma, ITP çıktısı, kanıt CSV, lint kuralları, TODO kapısı).
-- `ot-segcheck`: 6 test (politika ayrıştırma, üç durum sayımı, reddedilen akış gerekçesi,
+- `dc-commissioning-kit`: 7 test (YAML ayrıştırma, ITP çıktısı, kanıt CSV, lint kuralları, TODO kapısı).
+- `ot-seg-check`: 6 test (politika ayrıştırma, üç durum sayımı, reddedilen akış gerekçesi,
   bilinmeyen zone, hash + feragat, uygunsuzda çıkış kodu 1).
 
 ## Sıradaki

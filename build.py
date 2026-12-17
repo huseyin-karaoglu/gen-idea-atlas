@@ -1,4 +1,4 @@
-"""idea-atlas derleyicisi: ideas.json → README + dosyalar + statik site.
+"""gen-idea-atlas derleyicisi: ideas.json → README + dosyalar + statik site.
 
 Kapı: 30'dan az fikir, tekrarlı id, 0-5 dışı puan veya eksik alan varsa derleme durur.
 """
@@ -181,7 +181,7 @@ def build() -> int:
 Her fikir ayrı bir dosyada: problem, kullanıcı, **mevcut çözümler (linkli)**, boşluk, MVP, talep kanıtı ve risk.
 Puanlama: talep %30 · farklılaşma %25 · düşük efor %15 · kişisel uyum %20 · kanıt gücü %10.
 
-**Site:** https://huseyin-karaoglu.github.io/idea-atlas/ · **Tartışma:** [analysis/tartisma.md](analysis/tartisma.md)
+**Site:** https://huseyin-karaoglu.github.io/gen-idea-atlas/ · **Tartışma:** [analysis/tartisma.md](analysis/tartisma.md)
 
 ## Sıralama
 

@@ -19,7 +19,7 @@
   {"reviewer":"urun","id":"change-calendar","verdict":"kill","score":27,"why":"Takvim ancak herkes girerse değerli; ITSM ve Outlook yeterince yapıyor.","risk":"Ağ etkisi: doldurulmazsa ürün boş."},
   {"reviewer":"urun","id":"dcim-lite","verdict":"kill","score":20,"why":"NetBox ücretsiz ve kablo/güç modeli var; 'daha basit' satın alma gerekçesi değil.","risk":"Geçiş maliyeti satın almayı öldürür."},
 
-  {"reviewer":"uyum","id":"ot-segcheck","verdict":"build","score":68,"why":"Denetimde en çok işe yarayan çıktı: config hash + zaman damgası + kural-akış eşlemesi; statik analiz yalıtımı kanıtlamaz.","risk":"Yanlış 'yalıtılmış' sonucu felaket; sessiz yanlış-negatif."},
+  {"reviewer":"uyum","id":"ot-seg-check","verdict":"build","score":68,"why":"Denetimde en çok işe yarayan çıktı: config hash + zaman damgası + kural-akış eşlemesi; statik analiz yalıtımı kanıtlamaz.","risk":"Yanlış 'yalıtılmış' sonucu felaket; sessiz yanlış-negatif."},
   {"reviewer":"uyum","id":"incident-clock","verdict":"build","score":64,"why":"Denetimde ilk soru 'ne zaman haberdar oldunuz'; mühürlü zaman çizelgesi gerçek kanıt.","risk":"Yanlış rejim/süre bildirimi kaçırır."},
   {"reviewer":"uyum","id":"claim-audit","verdict":"pilot","score":54,"why":"Kanıtı doğrulamıyor, etiket yapıştırıyor; ilk 'göster' sorusunda çöker.","risk":"LLM'in uydurduğu metrik CV'ye girerse yanıltma riski."},
   {"reviewer":"uyum","id":"jd-skills","verdict":"izle","score":43,"why":"Denetimde kullanılmıyor; kanıt ancak korpus snapshot'ı ile.","risk":"Scraping ToS/KVKK riski."},

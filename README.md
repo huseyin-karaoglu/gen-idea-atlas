@@ -3,7 +3,7 @@
 Her fikir ayrı bir dosyada: problem, kullanıcı, **mevcut çözümler (linkli)**, boşluk, MVP, talep kanıtı ve risk.
 Puanlama: talep %30 · farklılaşma %25 · düşük efor %15 · kişisel uyum %20 · kanıt gücü %10.
 
-**Site:** https://huseyin-karaoglu.github.io/idea-atlas/ · **Tartışma:** [analysis/tartisma.md](analysis/tartisma.md)
+**Site:** https://huseyin-karaoglu.github.io/gen-idea-atlas/ · **Tartışma:** [analysis/tartisma.md](analysis/tartisma.md)
 
 ## Sıralama
 
@@ -11,7 +11,7 @@ Puanlama: talep %30 · farklılaşma %25 · düşük efor %15 · kişisel uyum %
 |---|---|---|---|---|---|
 | 1 | [ITP/MOP/SOP kanıt paketi üreteci](ideas/cx-pack.md) | Devreye alma | **84.0** | 12 | Yap |
 | 2 | [UPS batarya ömür takibi](ideas/battery-lifecycle.md) | Veri merkezi | **80.0** | 7 | Yap |
-| 3 | [OT/IT segmentasyon denetçisi](ideas/ot-segcheck.md) | Güvenlik / Uyum | **79.0** | 7 | Yap |
+| 3 | [OT/IT segmentasyon denetçisi](ideas/ot-seg-check.md) | Güvenlik / Uyum | **79.0** | 7 | Yap |
 | 4 | [Kabul kanıt sicili (foto/imza/ölçüm)](ideas/cx-evidence.md) | Devreye alma | **77.0** | 9 | Pilot |
 | 5 | [Kapasite what-if simülatörü](ideas/capacity-whatif.md) | Veri merkezi | **77.0** | 10 | Pilot |
 | 6 | [Runbook/MOP tutarlılık denetçisi](ideas/runbook-lint.md) | Operasyon | **77.0** | 5 | Pilot |
@@ -56,35 +56,19 @@ Puanlama: talep %30 · farklılaşma %25 · düşük efor %15 · kişisel uyum %
 - **Kabul kanıt sicili (foto/imza/ölçüm)** (77.0) — Varlık yönetimi var; 'test kanıtı' zinciri (kim, ne zaman, hangi ölçüm) yok.
 - **Kapasite what-if simülatörü** (77.0) — Ticari araçlarda var; açık kaynak ve hızlı senaryo yok.
 
-## Kurulum
-
-```bash
-git clone https://github.com/huseyin-karaoglu/idea-atlas.git
-cd idea-atlas
-python3 build.py                 # ideas.json → fikir sayfaları + index
-python3 -m http.server 8088      # http://127.0.0.1:8088/
-```
-
-Bağımlılık yok; Python 3.10+ yeter.
-
-## Testler
-
-```bash
-python3 -m unittest discover -s tests -t . -v   # 5 test
-```
-
-## Sınırlar
-
-- Puanlar öznel ağırlıklarla üretilir; pazar doğrulaması değildir.
-- Rakip listesi 2026-12 itibarıyladır; link yoksa “doğrulanmadı” olarak kalır.
-- Efor tahminleri tek kişilik MVP için kabataslaktır, taahhüt değildir.
-
-## Lisans
-
-MIT — bkz. [LICENSE](LICENSE).
-Yazan: **Hüseyin Karaoğlu** — Kritik Altyapı ve Veri Merkezi Yöneticisi · 20+ yıl BT altyapı; 2018'den beri test ve devreye alma.
-
 ## Not
 
 Bu bir niyet listesi değil, eleme dosyası. "Ele" kararı da bir sonuçtur: aynı işi yapan güçlü araç varsa
 oraya emek vermek kayıptır. Her dosyanın sonunda risk maddesi var; risk gerçekleşirse puan düşer.
+
+
+## Kurul
+
+4 rol (saha · ürün · uyum · red team) 30 fikri ayrı ayrı puanladı; nihai = 0,6 kendi + 0,4 kurul.
+Rapor: [analysis/panel-raporu.md](analysis/panel-raporu.md) · [site](https://huseyin-karaoglu.github.io/gen-idea-atlas/panel.html)
+
+- ITP/MOP/SOP kanıt paketi üreteci: 84.2 (build)
+- OT/IT segmentasyon denetçisi: 80.9 (build)
+- Runbook/MOP tutarlılık denetçisi: 77.2 (pilot)
+- Kapasite what-if simülatörü: 77.0 (pilot)
+- Kabul kanıt sicili (foto/imza/ölçüm): 76.3 (pilot)

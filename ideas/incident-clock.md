@@ -12,13 +12,13 @@ NIS2/DORA kapsamındaki sağlayıcı
 - [Ticari olay yönetimi](https://advisera.com/)
 
 ## Boşluk
-Sayaç mini-lab'da var; bildirim metni + kanıt paketi ürün değil.
+Sayaç gen-tool-lab'da var; bildirim metni + kanıt paketi ürün değil.
 
 ## MVP (ilk sürüm)
 Olay kaydı + sayaç + şablon + dışa aktarım
 
 ## Talep / kanıt
-- https://huseyin-karaoglu.github.io/mini-lab/
+- https://huseyin-karaoglu.github.io/gen-tool-lab/
 
 ## Risk
 Küçük özellik; tek başına ürün olmayabilir.

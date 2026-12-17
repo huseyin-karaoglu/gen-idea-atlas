@@ -18,7 +18,7 @@ Site kurulur; 'iddia+kanıt+canlı link' şablonu ve otomatik doğrulama yok.
 JSON→site + link sağlık kontrolü + kanıt sayacı
 
 ## Talep / kanıt
-- https://huseyin-karaoglu.github.io/mini-lab/
+- https://huseyin-karaoglu.github.io/gen-tool-lab/
 
 ## Risk
 Herkes yapabilir; fark kanıt disiplininde.

@@ -130,7 +130,7 @@ Bu üçü için repo açılır; geri kalanlar `İzle`/`Ele` olarak dosyalarında
 ## Kurul
 
 4 rol (saha · ürün · uyum · red team) 30 fikri ayrı ayrı puanladı; nihai = 0,6 kendi + 0,4 kurul.
-Rapor: [analysis/panel-raporu.md](analysis/panel-raporu.md) · [site](https://huseyin-karaoglu.github.io/idea-atlas/panel.html)
+Rapor: [analysis/panel-raporu.md](analysis/panel-raporu.md) · [site](https://huseyin-karaoglu.github.io/gen-idea-atlas/panel.html)
 
 {chr(10).join(f"- {i['ad']}: {final(i, panel.get(i['id']))} ({panel.get(i['id'],{}).get('verdict','—')})" for i in ranked[:5])}
 """

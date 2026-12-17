@@ -9,7 +9,7 @@ Nihai puan = 0,6 × kendi puanım + 0,4 × kurul puanı. Amaç fikirleri öldür
 | # | Fikir | Alan | Kendi | Kurul | Nihai | Karar |
 |---|---|---|---|---|---|---|
 | 1 | [ITP/MOP/SOP kanıt paketi üreteci](ideas/cx-pack.md) | Devreye alma | 84.0 | 85 → 84.6 | **84.2** | build |
-| 2 | [OT/IT segmentasyon denetçisi](ideas/ot-segcheck.md) | Güvenlik / Uyum | 79.0 | 68 → 83.8 | **80.9** | build |
+| 2 | [OT/IT segmentasyon denetçisi](ideas/ot-seg-check.md) | Güvenlik / Uyum | 79.0 | 68 → 83.8 | **80.9** | build |
 | 3 | [Runbook/MOP tutarlılık denetçisi](ideas/runbook-lint.md) | Operasyon | 77.0 | 72 → 77.5 | **77.2** | pilot |
 | 4 | [Kapasite what-if simülatörü](ideas/capacity-whatif.md) | Veri merkezi | 77.0 | 71 → 76.9 | **77.0** | pilot |
 | 5 | [Kabul kanıt sicili (foto/imza/ölçüm)](ideas/cx-evidence.md) | Devreye alma | 77.0 | 68 → 75.2 | **76.3** | pilot |

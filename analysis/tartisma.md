@@ -4,7 +4,7 @@ Bu dosya sıralamayı **savunur** ve nerede yanılabileceğimizi yazar. Amaç li
 
 ## 1. Dört küme, dört farklı kader
 
-**A. Kanıt ve uyum araçları** (cx-pack, cx-evidence, ot-segcheck, runbook-lint, dora-register)
+**A. Kanıt ve uyum araçları** (cx-pack, cx-evidence, ot-seg-check, runbook-lint, dora-register)
 Piyasada ya ticari ve pahalı (CxAlloy, GRC platformları) ya da hiç yok. Açık kaynak boşluğu gerçek.
 Ortak özellik: **çıktı bir dosya** — denetimde gösterilebilir. Bu, "yaptım" demek yerine "buyur" demeyi
 sağladığı için hem ürün hem mülakat malzemesi.
@@ -30,7 +30,7 @@ Bu küme **ürün olarak zayıf, vitrin olarak güçlü**: claim-audit fikri, ke
 2. **cx-evidence** — cx-pack'in kaçınılmaz ikizi; tek başına da satar (denetim kanıtı).
 3. **capacity-whatif** — her DC yöneticisinin sorduğu soru; ticari araçlar ağır.
 4. **battery-lifecycle** — NUT izler ama ömür/test geçmişi tutmaz; niş ve savunulabilir.
-5. **ot-segcheck** — teknik, niş, "kanıt" üretir; satışı zor ama itibarı yüksek.
+5. **ot-seg-check** — teknik, niş, "kanıt" üretir; satışı zor ama itibarı yüksek.
 
 ## 3. Elenenler ve gerekçesi
 
