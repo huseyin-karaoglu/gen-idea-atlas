@@ -4,6 +4,7 @@ Her fikir ayrı bir dosyada: problem, kullanıcı, **mevcut çözümler (linkli)
 Puanlama: talep %30 · farklılaşma %25 · düşük efor %15 · kişisel uyum %20 · kanıt gücü %10.
 
 **Site:** https://huseyin-karaoglu.github.io/gen-idea-atlas/ · **Tartışma:** [analysis/tartisma.md](analysis/tartisma.md)
+**Adlandırma:** [`<alan>-<konu>-<tip>`](standards/repo-naming.md) standardına uyar.
 
 ## Sıralama
 
