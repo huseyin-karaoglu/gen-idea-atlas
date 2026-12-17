@@ -37,10 +37,10 @@ vitrin · `atlas` araştırma/koleksiyon.
 |---|---|---|---|---|
 | `dc-energy-kit` | dc | energy | kit | uygun |
 | `dc-field-kit` | dc | field | kit | uygun |
-| `dc-commissioning-kit` | dc | commissioning | kit | uygun · eski ad: `cx-kit` |
-| `ot-seg-check` | ot | seg | check | uygun · eski ad: `ot-segcheck` |
-| `gen-tool-lab` | gen | tool | lab | uygun · eski ad: `mini-lab` |
-| `gen-idea-atlas` | gen | idea | atlas | uygun · eski ad: `idea-atlas` |
+| `dc-commissioning-kit` | dc | commissioning | kit | uygun |
+| `ot-seg-check` | ot | seg | check | uygun |
+| `gen-tool-lab` | gen | tool | lab | uygun |
+| `gen-idea-atlas` | gen | idea | atlas | uygun |
 
 ## İstisnalar
 
