@@ -118,7 +118,7 @@ Bu üçü için repo açılır; geri kalanlar `İzle`/`Ele` olarak dosyalarında
         f'<h1>Kurul raporu</h1><p class="sub">4 rol · 30 fikir · nihai = 0,6 kendi + 0,4 kurul</p>'
         f'<table><thead><tr><th>#</th><th>Fikir</th><th>Kendi</th><th>Kurul</th><th>Nihai</th>'
         f'<th>Karar</th><th>Gerekçe</th></tr></thead><tbody>{cards}</tbody></table>'
-        f'<p class="sub"><a href="../analysis/panel-raporu.md">Markdown rapor</a></p>'
+        f'<p class="sub"><a href="https://github.com/huseyin-karaoglu/gen-idea-atlas/blob/main/analysis/panel-raporu.md">Markdown rapor</a></p>'
     )
     (build.SITE / "panel.html").write_text(build.page("Kurul raporu", page_body), encoding="utf-8")
 
